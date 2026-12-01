@@ -11,52 +11,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Unbounded:wght@400;600;700;900&display=swap" rel="stylesheet">
     
     <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
     
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        ink: {
-                            base: '#110b1d',
-                            light: '#1e1530',
-                            card: '#281c40',
-                            border: '#3b2b5c'
-                        },
-                        gold: {
-                            DEFAULT: '#ffc947',
-                            hover: '#ffe082',
-                            glow: 'rgba(255, 201, 71, 0.35)'
-                        },
-                        coral: {
-                            DEFAULT: '#d4665c',
-                            light: '#f7b58b'
-                        },
-                        cream: {
-                            DEFAULT: '#fff2e0',
-                            muted: '#c4b5a3'
-                        }
-                    },
-                    fontFamily: {
-                        display: ['Unbounded', 'sans-serif'],
-                        body: ['Manrope', 'sans-serif']
-                    },
-                    boxShadow: {
-                        'glow-gold': '0 0 25px -5px rgba(255, 201, 71, 0.4)',
-                        'glow-coral': '0 0 25px -5px rgba(212, 102, 92, 0.4)',
-                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)'
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Locally compiled Tailwind CSS -->
+    <link rel="stylesheet" href="tailwind.css">
     
-    <!-- Three.js CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Locally hosted Three.js -->
+    <script src="vendor/three.min.js"></script>
 
     <style>
         /* Custom Scrollbar */
@@ -679,16 +640,16 @@
                     <div class="md:col-span-7">
                         <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
                             <div>
-                                <label class="block text-xs font-display font-semibold text-cream mb-2">YOUR NAME</label>
-                                <input type="text" required placeholder="Name or Company" class="w-full bg-ink-base border border-ink-border rounded-xl px-4 py-3 text-sm text-cream placeholder-cream-muted/40 focus:outline-none focus:border-gold transition-colors">
+                                <label for="contact-name" class="block text-xs font-display font-semibold text-cream mb-2">YOUR NAME</label>
+                                <input id="contact-name" name="name" type="text" autocomplete="name" required placeholder="Name or Company" class="w-full bg-ink-base border border-ink-border rounded-xl px-4 py-3 text-sm text-cream placeholder-cream-muted/40 focus:outline-none focus:border-gold transition-colors">
                             </div>
                             <div>
-                                <label class="block text-xs font-display font-semibold text-cream mb-2">EMAIL ADDRESS</label>
-                                <input type="email" required placeholder="your.email@example.com" class="w-full bg-ink-base border border-ink-border rounded-xl px-4 py-3 text-sm text-cream placeholder-cream-muted/40 focus:outline-none focus:border-gold transition-colors">
+                                <label for="contact-email" class="block text-xs font-display font-semibold text-cream mb-2">EMAIL ADDRESS</label>
+                                <input id="contact-email" name="email" type="email" autocomplete="email" required placeholder="your.email@example.com" class="w-full bg-ink-base border border-ink-border rounded-xl px-4 py-3 text-sm text-cream placeholder-cream-muted/40 focus:outline-none focus:border-gold transition-colors">
                             </div>
                             <div>
-                                <label class="block text-xs font-display font-semibold text-cream mb-2">PROJECT / INQUIRY DETAILS</label>
-                                <textarea rows="4" required placeholder="Describe your web development, mobile app, hardware maintenance, or graphics design inquiry..." class="w-full bg-ink-base border border-ink-border rounded-xl px-4 py-3 text-sm text-cream placeholder-cream-muted/40 focus:outline-none focus:border-gold transition-colors resize-none"></textarea>
+                                <label for="contact-message" class="block text-xs font-display font-semibold text-cream mb-2">PROJECT / INQUIRY DETAILS</label>
+                                <textarea id="contact-message" name="message" rows="4" required placeholder="Describe your web development, mobile app, hardware maintenance, or graphics design inquiry..." class="w-full bg-ink-base border border-ink-border rounded-xl px-4 py-3 text-sm text-cream placeholder-cream-muted/40 focus:outline-none focus:border-gold transition-colors resize-none"></textarea>
                             </div>
                             <button type="submit" class="w-full py-4 rounded-xl bg-gold hover:bg-gold-hover text-ink-base font-display font-bold text-xs tracking-wider uppercase transition-all shadow-glow-gold">
                                 <i class="fa-solid fa-paper-plane mr-2"></i> Send Message to Lakshitha
@@ -702,7 +663,7 @@
 
         <!-- FOOTER -->
         <footer class="py-8 text-center text-xs text-cream-muted border-t border-ink-border/50">
-            <p>© 2026 Lakshitha Vidusara Perera. All Rights Reserved. Web & Mobile Developer | NVQ L4 ICT Technician.</p>
+            <p>© 2026 Lakshitha Vidusara Perera (Web & App Developer)  |  All Rights Reserved.</p>
         </footer>
 
     </main>
