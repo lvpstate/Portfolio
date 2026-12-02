@@ -1105,7 +1105,7 @@
 
         // FORM SUBMISSION HANDLING
         const RECAPTCHA_SITE_KEY = '6Ld2eTwuAAAAAPYmtkWZvg4grdkGz_tRZBqsWfh7';
-        const RECAPTCHA_VERIFY_URL = '/api/recaptcha/verify';
+        const RECAPTCHA_VERIFY_URL = 'https://portfolio-recaptcha-verifier.thelvpstate.workers.dev/api/recaptcha/verify';
         let recaptchaWidgetId = null;
         let recaptchaToken = '';
 
@@ -1174,6 +1174,13 @@
                 body: JSON.stringify({ token: recaptchaToken })
             })
                 .then(async function(response) {
+                    const contentType = response.headers.get('content-type') || '';
+                    if (!contentType.toLowerCase().includes('application/json')) {
+                        throw new Error(
+                            `Verification endpoint returned HTTP ${response.status} (${contentType || 'unknown content type'}). Check the Cloudflare Worker route.`
+                        );
+                    }
+
                     let result;
                     try {
                         result = await response.json();
