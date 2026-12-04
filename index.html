@@ -232,6 +232,28 @@
             cursor: not-allowed;
         }
 
+        #recaptcha-widget {
+            display: flex;
+            justify-content: center;
+        }
+
+        #recaptcha-widget iframe {
+            display: block;
+        }
+
+        @media (max-width: 380px) {
+            #recaptcha-widget iframe {
+                transform: scale(0.9);
+                transform-origin: top center;
+            }
+        }
+
+        @media (max-width: 300px) {
+            #recaptcha-widget iframe {
+                transform: scale(0.78);
+            }
+        }
+
         #snow-canvas {
             position: fixed;
             inset: 0;
