@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://lakshitha.lvpmedia.online/sitemap.xml
