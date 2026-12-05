@@ -1,8 +1,0 @@
-name = "portfolio-recaptcha-verifier"
-main = "worker.js"
-compatibility_date = "2026-12-02"
-workers_dev = false
-
-routes = [
-    { pattern = "lakshitha.lvpmedia.online/api/recaptcha/verify*", zone_name = "lvpmedia.online" }
-]
